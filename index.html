@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+    <input id="TODO" type="text" placeholder="Enter your Task..">
+    <button id="create">Create</button>
+    <div id="container">
+        <ul id="podo">
+            
+        </ul>
+    </div>
+    <script>
+        const createRef = document.getElementById('create');
+        const todoRef = document.getElementById('TODO');
+        const todoContainer = document.getElementById('podo');
+        createRef.addEventListener('click',function(){
+            const value = todoRef.value;
+            console.log(value);
+            const li = document.createElement('li');
+            li.innerText = value;
+            li.addEventListener('click',function(){
+                li.remove();
+            })
+            todoContainer.appendChild(li);
+            todoRef.value=''
+
+        })
+    </script>
+</body>
+</html>
